@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Thinker X400 0.4 nozzle",
+    "source": "resources/profiles/Eryone/machine/Thinker X400 0.4 nozzle.json",
+    "revision": "eef7710c"
+  },
+  {
+    "name": "0.20mm Standard @Thinker X400",
+    "source": "resources/profiles/Eryone/process/0.20mm Standard @Thinker X400.json",
+    "revision": "eef7710c"
+  },
+  {
+    "name": "Snapmaker U1 (0.4 nozzle)",
+    "source": "resources/profiles/Snapmaker/machine/Snapmaker U1 (0.4 nozzle).json",
+    "revision": "eef7710c"
+  },
+  {
+    "name": "0.20 Standard @Snapmaker U1 (0.4 nozzle)",
+    "source": "resources/profiles/Snapmaker/process/0.20 Standard @Snapmaker U1 (0.4 nozzle).json",
+    "revision": "eef7710c"
+  },
+  {
+    "name": "Generic PLA @System",
+    "source": "resources/profiles/OrcaFilamentLibrary/filament/Generic PLA @System.json",
+    "revision": "eef7710c"
+  },
+  {
+    "name": "Snapmaker PLA @U1",
+    "source": "resources/profiles/Snapmaker/filament/Snapmaker PLA @U1.json",
+    "revision": "eef7710c"
+  },
+  {
+    "name": "Elegoo Centauri Carbon 0.4 nozzle",
+    "source": "resources/profiles/Elegoo/machine/ECC/Elegoo Centauri Carbon 0.4 nozzle.json",
+    "revision": "eef7710c"
+  },
+  {
+    "name": "0.20mm Standard @Elegoo CC 0.4 nozzle",
+    "source": "resources/profiles/Elegoo/process/ECC/0.20mm Standard @Elegoo CC 0.4 nozzle.json",
+    "revision": "eef7710c"
+  }
+]

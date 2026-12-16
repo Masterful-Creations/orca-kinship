@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project": "two-plates.3mf",
+  "orca_executable": "C:/Program Files/OrcaSlicer/orca-slicer.exe",
+  "output_dir": "../outputs",
+  "printers": {
+    "x400": {
+      "label": "Thinker X400 \u00b7 PLA \u00b7 0.4 mm",
+      "machine": "profiles/Thinker X400 0.4 nozzle.json",
+      "process": "profiles/0.20mm Standard @Thinker X400.json",
+      "filament": "profiles/Generic PLA @System.json"
+    },
+    "centauri": {
+      "label": "Centauri Carbon (stock baseline)",
+      "machine": "profiles/Elegoo Centauri Carbon 0.4 nozzle.json",
+      "process": "profiles/0.20mm Standard @Elegoo CC 0.4 nozzle.json",
+      "filament": "profiles/Generic PLA @System.json"
+    }
+  },
+  "assignments": [
+    {
+      "plate": 1,
+      "printer": "x400"
+    },
+    {
+      "plate": 2,
+      "printer": "centauri"
+    }
+  ]
+}

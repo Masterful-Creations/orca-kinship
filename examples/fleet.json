@@ -1,0 +1,8 @@
+{
+  "printers": [
+    {"key": "x400", "label": "Thinker X400", "model": "Thinker X400", "vendor": "Eryone", "preset": "Thinker X400 0.4 nozzle", "bed": [400, 400, 400], "layer_height": 0.28, "tools": 1},
+    {"key": "u1", "label": "Snapmaker U1", "model": "Snapmaker U1", "vendor": "Snapmaker", "preset": "Snapmaker U1 (0.4 nozzle)", "bed": [270, 270, 270], "layer_height": 0.16, "tools": 4},
+    {"key": "centauri", "label": "Centauri Carbon (Klipper)", "model": "Elegoo Centauri Carbon", "vendor": "Elegoo", "preset": "Centauri Carbon (Klipper) 0.4 nozzle", "bed": [256, 256, 256], "layer_height": 0.20, "tools": 1},
+    {"key": "neptune", "label": "Neptune 3 Max", "model": "Elegoo Neptune 3 Max", "vendor": "Elegoo", "preset": "Elegoo Neptune 3 Max 0.4 nozzle", "bed": [425, 425, 500], "layer_height": 0.24, "tools": 1, "connection_deferred": true}
+  ]
+}

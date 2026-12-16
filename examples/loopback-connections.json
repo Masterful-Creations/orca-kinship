@@ -1,0 +1,25 @@
+[
+  {
+    "device_id": "fixture-x400",
+    "name": "Thinker X400",
+    "model": "Thinker X400",
+    "host": "127.0.0.1:19081",
+    "agent_id": "moonraker"
+  },
+  {
+    "device_id": "fixture-u1",
+    "name": "Snapmaker U1",
+    "model": "797581801",
+    "host": "127.0.0.1:19082",
+    "agent_id": "snapmaker",
+    "api_key": "test-only"
+  },
+  {
+    "device_id": "fixture-carbon",
+    "name": "Centauri Carbon (Klipper)",
+    "model": "Elegoo Centauri Carbon",
+    "host": "127.0.0.1:19083",
+    "agent_id": "moonraker"
+  },
+  null
+]

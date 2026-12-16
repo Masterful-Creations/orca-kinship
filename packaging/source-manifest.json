@@ -1,0 +1,432 @@
+{
+  "project": "Orca Kinship",
+  "maintainer": "mmalpartida",
+  "organization_name": "Masterful Creations STEAM Academy",
+  "organization_handle": "Masterful-Creations",
+  "license": "AGPL-3.0",
+  "repository": "https://github.com/Masterful-Creations/orca-kinship",
+  "hash_scope": "Exact exported file bytes before Git line-ending normalization.",
+  "created_at": "2026-12-16T17:30:29.098143+00:00",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "646740f2605c2d4f1ad88d68f462c8cded05191288bd61dbfc91dc2d3c9923ef",
+      "bytes": 143
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "afb530221c8e69318b7ef9096c1ac9375036be9f7decb8486b8b840db11d06bf",
+      "bytes": 441
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "72eeee2dcf62052c57c9bc0d45afd6d92fcd07f8be49c23333849442bd165cee",
+      "bytes": 2494
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "282751b8c98ee9e445346eb57a992c9ecbe25ed8dd554df046777313e19b10f9",
+      "bytes": 35181
+    },
+    {
+      "path": "Launch-Orca-Kinship.cmd",
+      "sha256": "aaa9febf8792ebd167d3edfcab25d2dc1450884309c62e7a416f04290cd54035",
+      "bytes": 292
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "20836dcb6f0db8e959f29c1b979e79ed7866408346f346b24b0588b1549ada31",
+      "bytes": 817
+    },
+    {
+      "path": "README.md",
+      "sha256": "26b3ad3c1311238e30e212331c37329765f73ce583a3e25a6d7a084f8db1d8e5",
+      "bytes": 6706
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "sha256": "3bc6c8cd042eb9d536268cc8a61dbdae7871f2a01321662dcaf73dfa2056af84",
+      "bytes": 3675
+    },
+    {
+      "path": "assets/branding/README.md",
+      "sha256": "d55ead255e84d85d702742b6fa9603581166bf38764ae7805dde4945fdacc3f4",
+      "bytes": 470
+    },
+    {
+      "path": "assets/branding/orca-kinship-icon.ico",
+      "sha256": "549d35842d0c900c1804506ece41a5187e5fb542d67c60299ce13f64fc747f9d",
+      "bytes": 63889
+    },
+    {
+      "path": "assets/branding/orca-kinship-icon.png",
+      "sha256": "945d435e1011261cd1bf9374da2c132c5ff54fe9f2bb862a18c9500373863b53",
+      "bytes": 573703
+    },
+    {
+      "path": "assets/branding/orca-kinship-logo.png",
+      "sha256": "f31a248cc6ebc985cbe49b2abfeabbbe35f6fa760863369af24e28094a7fb688",
+      "bytes": 286297
+    },
+    {
+      "path": "assets/branding/orca-kinship-logo.svg",
+      "sha256": "799c622fdadbec68523d23d4233449bc5346e1b02e56212c6db1df7d8b9319e0",
+      "bytes": 765771
+    },
+    {
+      "path": "docs/OrcaSlicer-LICENSE.txt",
+      "sha256": "282751b8c98ee9e445346eb57a992c9ecbe25ed8dd554df046777313e19b10f9",
+      "bytes": 35181
+    },
+    {
+      "path": "docs/building-native.md",
+      "sha256": "6ff2a72142ed5b4879734058f095b8013ef958a6453c8b8abcc63aabb75738ec",
+      "bytes": 5507
+    },
+    {
+      "path": "docs/community-recommendations.md",
+      "sha256": "c5159fe765a50c7e6177fc717b8fa4bfd4881d08103f8edf9771aec874c759ff",
+      "bytes": 25717
+    },
+    {
+      "path": "docs/mesh-optimization.md",
+      "sha256": "f8372d49db4230e4aed1cb076ccc6f9f5fe0fba53a6b7fcde9f931f2c37ceec4",
+      "bytes": 3579
+    },
+    {
+      "path": "docs/non-miniature-profile-evidence.md",
+      "sha256": "e0e05ccf554457f7e890adcce1de6d57571cc91d2db2a43f887d431863780aba",
+      "bytes": 5249
+    },
+    {
+      "path": "docs/print-tools.md",
+      "sha256": "54c381ac69567bf7252afbabc17eddc8f969d9d7768b452a6fb8014ae89de9ab",
+      "bytes": 3116
+    },
+    {
+      "path": "docs/printer-connection-parity.md",
+      "sha256": "234289bc6f0a7fddbc2f7302e7c4c32a168b8b40704f6b6ec27420c8406345fa",
+      "bytes": 4196
+    },
+    {
+      "path": "docs/project-settings-family-view.md",
+      "sha256": "56a6d96d56fe2452697b0202761267cef41f7aa5b11c7e679563b5a700e6b1f9",
+      "bytes": 4826
+    },
+    {
+      "path": "docs/prusaslicer-3-assessment.md",
+      "sha256": "e85469454e39da46b44d915703a33c6940e896f1233a823e44f0e89f39932db3",
+      "bytes": 1243
+    },
+    {
+      "path": "docs/snapmaker-features.md",
+      "sha256": "d36244dba5f47aa21aa0ca0e7a1c7c79426fbdd21b2e31429c030d900e675877",
+      "bytes": 8582
+    },
+    {
+      "path": "docs/validation.md",
+      "sha256": "95f313fee1bc50fdf074dcfadb8a28e44ee1798e853f5f048c0e658b4ed7ddf4",
+      "bytes": 2836
+    },
+    {
+      "path": "docs/windows-installer.md",
+      "sha256": "243c798ce4cd802b2c991ba0eb44e03ce3214699afbf81cd55fa786c97227cc4",
+      "bytes": 4497
+    },
+    {
+      "path": "examples/README.md",
+      "sha256": "a14ed2de71fbc85ad3d8faa6816b90fc9a566235b5f3fa0f4bbddf2261ba1ee5",
+      "bytes": 1542
+    },
+    {
+      "path": "examples/fleet.json",
+      "sha256": "01c7f62302b8d6bbe6dc7b4ed7f3ef83e303aa33636d80cbf2f1e02e64727c10",
+      "bytes": 867
+    },
+    {
+      "path": "examples/loopback-connections.json",
+      "sha256": "58e5afa4e95cda0558bf2542f7582421504b5dcf526aeb5ef9e5fe6f8ac91463",
+      "bytes": 533
+    },
+    {
+      "path": "examples/profiles/0.20 Standard @Snapmaker U1 (0.4 nozzle).json",
+      "sha256": "34903c12d177cf5d6623f2f1cc3e6103b78bf72d01c83982ed66a204154596ad",
+      "bytes": 5184
+    },
+    {
+      "path": "examples/profiles/0.20mm Standard @Elegoo CC 0.4 nozzle.json",
+      "sha256": "2684dde2da710f09f3b5fc5571ae75a34a7360592ae12c96bc6dc85d64596a4a",
+      "bytes": 4801
+    },
+    {
+      "path": "examples/profiles/0.20mm Standard @Thinker X400.json",
+      "sha256": "2283e1ff02aa8463c794ea543309f2d30931f0de3543e9582493c1f530d311bf",
+      "bytes": 7901
+    },
+    {
+      "path": "examples/profiles/Elegoo Centauri Carbon 0.4 nozzle.json",
+      "sha256": "a0a9f4a2843d6ba0ff66f3701ede02477e116ad5e449bddc116688affb20dc2b",
+      "bytes": 7814
+    },
+    {
+      "path": "examples/profiles/Generic PLA @System.json",
+      "sha256": "93f8081ea6094c145df33cd30a42ecfac5992ce4050c149df2b930ca5d739b9b",
+      "bytes": 3710
+    },
+    {
+      "path": "examples/profiles/Snapmaker PLA @U1.json",
+      "sha256": "5ca716b3d48f19c6b52dfe1a499c840889f8be13a7f3d1d9adfe1a1defae095e",
+      "bytes": 3392
+    },
+    {
+      "path": "examples/profiles/Snapmaker U1 (0.4 nozzle).json",
+      "sha256": "1b3b18bc5e0b67000a2a15e4f5c0cf6d5808e90b88266b90c9a9802be91f4eac",
+      "bytes": 17570
+    },
+    {
+      "path": "examples/profiles/Thinker X400 0.4 nozzle.json",
+      "sha256": "51892be437037a656a672773544cebe03f3b96e291eb082509b03465fbe52688",
+      "bytes": 5559
+    },
+    {
+      "path": "examples/profiles/provenance.json",
+      "sha256": "485d3bf6fad37f9e98d8f7101f4da905e0e2db64a83081062688d856936b0bd9",
+      "bytes": 1393
+    },
+    {
+      "path": "examples/two-plates.3mf",
+      "sha256": "9e549bef2cd7efa81a6e3f2a04556af537094d187c9a3db81f1f62551982e0d9",
+      "bytes": 16797
+    },
+    {
+      "path": "examples/two-printers.json",
+      "sha256": "dc750c896f02b13050cc791bc3f72221bc096fbca0debf37c0df3f4eb195a187",
+      "bytes": 863
+    },
+    {
+      "path": "examples/u1-experimental.json",
+      "sha256": "63e963439c91582efeb28db20f3427993b7d0af4a84568263ca1f615ad9734e3",
+      "bytes": 1141
+    },
+    {
+      "path": "native/context-tests/CMakeLists.txt",
+      "sha256": "d5d05873163853ccb0c4abb466419c66e685d78572ce7861c5c1719e88ec8eb2",
+      "bytes": 502
+    },
+    {
+      "path": "native/context-tests/screw_hole_geometry.cpp",
+      "sha256": "666ef74cf87fd0872f3b4bd69ab0774c558335e1911e8c14cec05b009e4fa206",
+      "bytes": 6229
+    },
+    {
+      "path": "native/patches/orca-kinship.patch",
+      "sha256": "4d6ff31536f1ac5ca396f04379951329740a5f3e85ae43d4b2e99b85d9869a01",
+      "bytes": 1685636
+    },
+    {
+      "path": "native/perl-provenance.json",
+      "sha256": "9939cde7d58e7f53718c915ce8c8dc1c9804ce37d91c5d8a14b85a08e3e1110c",
+      "bytes": 313
+    },
+    {
+      "path": "native/profiles/Centauri Carbon (Klipper) 0.4 nozzle.json",
+      "sha256": "84104912b3ce517214194af256dc4396fd5e5ad7c7f4374e0d3f69f37cad91fe",
+      "bytes": 757
+    },
+    {
+      "path": "native/source.json",
+      "sha256": "d54af1729560bbb693e4c07e72c88358d7c4a636d409ea33f0425d998da0bae7",
+      "bytes": 2161
+    },
+    {
+      "path": "orca_kinship/__init__.py",
+      "sha256": "a9b8f979ef3ad69a9bf7ea3d76ce41cebb7deb064fc3da9d1e91988133f89fed",
+      "bytes": 74
+    },
+    {
+      "path": "orca_kinship/__main__.py",
+      "sha256": "e0d7dd0d97f29a32eea14790c3b3c9b6d3cfb8ec725945449cb9cabfcba537a5",
+      "bytes": 1431
+    },
+    {
+      "path": "orca_kinship/core.py",
+      "sha256": "3376a1771d8654e9f3efb9def02abf356cacba62b283ea10a33b4be02f3ca3fd",
+      "bytes": 8188
+    },
+    {
+      "path": "orca_kinship/data/community_recommendations.json",
+      "sha256": "6d8ef0843312b270ceec2d3348be34009243b8e66eedf31082449484dc41c208",
+      "bytes": 238083
+    },
+    {
+      "path": "orca_kinship/recommend.py",
+      "sha256": "8c8ced79ff06de9845e16c6c3299e5ae28576b667a299b5226d589994af9d700",
+      "bytes": 6102
+    },
+    {
+      "path": "packaging/windows/OrcaKinship.nsi",
+      "sha256": "81b6f3bf00f431988d8f2378d44b2c86ad4537d8053b6159fd08a31ac335de55",
+      "bytes": 7117
+    },
+    {
+      "path": "packaging/windows/release.json",
+      "sha256": "8730868ff028618b976296629160789ead01b493f11d963ff7244d0371dfe629",
+      "bytes": 1039
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "e3e2c7ef5ebf54cd67787f962c22533d9ec1556965dfc9c7f9429ce4569f0587",
+      "bytes": 830
+    },
+    {
+      "path": "tests/test_build_paths.py",
+      "sha256": "d9b366dc62c0f06bf07eace77087036040a7f49e9d38af36c36f648cc40ff8a6",
+      "bytes": 4914
+    },
+    {
+      "path": "tests/test_community_catalog.py",
+      "sha256": "0482f579600ddbf2f6258e88f35b091c0a0146b97969bf5f8baf537db3eedb3a",
+      "bytes": 10590
+    },
+    {
+      "path": "tests/test_recommend.py",
+      "sha256": "d089c4e8b11f9e2e9706dc53eabd5301252d7c376c5929939a495ffe228a65bf",
+      "bytes": 3820
+    },
+    {
+      "path": "tests/test_routing.py",
+      "sha256": "822103482189d20a23de280cffb64462f497d24f3d30df1faaf125fe0971e856",
+      "bytes": 2766
+    },
+    {
+      "path": "tools/Build-OrcaKinship.ps1",
+      "sha256": "e0794bde919987bbb2dd25cc1e65c2ea04c1d0284a0fa48d460447302bbefcac",
+      "bytes": 4264
+    },
+    {
+      "path": "tools/Build-OrcaKinshipInstaller.ps1",
+      "sha256": "d8a1b46ad49b92d0055f15eb38a6eeb94ae4a4d597f3c1625563f5cdfcec6c4f",
+      "bytes": 991
+    },
+    {
+      "path": "tools/Create-DesktopShortcut.ps1",
+      "sha256": "9a446111d63156c7988dc483ab506cf1ff1dff1d2a85ee552d43681daa6174b8",
+      "bytes": 1279
+    },
+    {
+      "path": "tools/Invoke-OrcaBuildEnvironment.ps1",
+      "sha256": "da3c1f14fa23fa9fc55b7c4eaaf898173608d466544f5fd8950d4b547ca2bf16",
+      "bytes": 622
+    },
+    {
+      "path": "tools/build_hardware_diagrams.py",
+      "sha256": "84bbbf59b244e3d83fc19d5d819fb64fa9963a122173d813b88361ee8eae60cd",
+      "bytes": 15683
+    },
+    {
+      "path": "tools/build_sample_project.py",
+      "sha256": "a8517042d0033093c5a5bbade2c3297fffe911a7b96b54b4d3ce952a9b288132",
+      "bytes": 4144
+    },
+    {
+      "path": "tools/build_windows_installer.py",
+      "sha256": "58b00b29e6bd28eb1eb66f91134cf64d80bc92b9df18fa5ffe266551b4483e65",
+      "bytes": 8162
+    },
+    {
+      "path": "tools/check_windows_build_paths.py",
+      "sha256": "b7141cdd987f3a1e2fda22de760edc06cac8f1c061634fe162dba9c6f96e8f46",
+      "bytes": 2424
+    },
+    {
+      "path": "tools/fetch_demo_profiles.py",
+      "sha256": "4802209c111fa89eaed1edba512e816b889eeea8b2645e3e560d6b54afff17ec",
+      "bytes": 2871
+    },
+    {
+      "path": "tools/native_dispatch_mock.py",
+      "sha256": "637c6aafb9a9f6b7944aa3ef94b7936ac61dceb22155166768a833e86a861030",
+      "bytes": 9792
+    },
+    {
+      "path": "tools/orca_build_paths.py",
+      "sha256": "01749ec47d0a8a97349999ec4816a60a5ab463c056227fced4a4a9aa8e9fe2c1",
+      "bytes": 203
+    },
+    {
+      "path": "tools/test_native_cut.py",
+      "sha256": "6b7b3bfb49afab96e192978f7ab27888edd3b8206697f9da69ebd1ffbca42ba8",
+      "bytes": 8817
+    },
+    {
+      "path": "tools/test_native_family.py",
+      "sha256": "7f6f450c79e10ab0fdb79ac3b67797085c0f67d7b2654174890793ad2d051c6a",
+      "bytes": 15072
+    },
+    {
+      "path": "tools/test_native_fleet.py",
+      "sha256": "2ee3cc69e1e17949a3c9ee9e1b7ffe6b4d0644397d0a7427a04a4dec14c36df4",
+      "bytes": 9370
+    },
+    {
+      "path": "tools/test_native_mesh_optimization.py",
+      "sha256": "2f884dc81626e7153ac72eec96d73a5096a7ad8c0cf206f6178da2dc7bd2e34c",
+      "bytes": 8230
+    },
+    {
+      "path": "tools/test_native_nozzle_switch.py",
+      "sha256": "c201ec33039070cee457ea46eb6ff2d42e17585363d55fd569dbb918732b6605",
+      "bytes": 7629
+    },
+    {
+      "path": "tools/test_native_plates.py",
+      "sha256": "594e5fb8d86cc4d377fa667b5db91278ab783caac4bbd60d00dbb0c9bc795200",
+      "bytes": 8966
+    },
+    {
+      "path": "tools/test_native_preset_persistence.py",
+      "sha256": "5a5db77541f0e3d805b4d74c4fc5dde0c107fb600efdf2f65d53e820c0fedb52",
+      "bytes": 5454
+    },
+    {
+      "path": "tools/test_native_recommendations.py",
+      "sha256": "d383923a93a1f96e0873a5a975fe176999e76d0793c3c591d8693b72053843e9",
+      "bytes": 4783
+    },
+    {
+      "path": "tools/test_native_screw_hole.py",
+      "sha256": "f0e2db1525cbd95bf80e28061b263004619e6993e1cd2553a50fc31b8a00bcf6",
+      "bytes": 1403
+    },
+    {
+      "path": "tools/test_native_setup.py",
+      "sha256": "71603594137f844e6b4cb3c80461cef219f8dbdc759da97c79c9f75d2a912011",
+      "bytes": 5838
+    },
+    {
+      "path": "tools/test_native_startup.py",
+      "sha256": "430edfef7301ebee3cd5960a3265d0bc7e7bae007f9f08e10bac76b8b871b3d1",
+      "bytes": 2723
+    },
+    {
+      "path": "tools/test_native_target_restore.py",
+      "sha256": "a4e8726cee73bef97fc350d803d11f835adcd9e9180fcb92224449b3fb7742b6",
+      "bytes": 4352
+    },
+    {
+      "path": "tools/test_native_wave_overhangs.py",
+      "sha256": "9a55e65a16354f5359722ae898e5f0da71c7f1053a4a491ac3aab40b18424766",
+      "bytes": 2776
+    },
+    {
+      "path": "tools/test_windows_installer.py",
+      "sha256": "1029c0ce5f41addfe206117ae7a1f05ecbb9e7df348f5a14ea9bdeb965d8cd9b",
+      "bytes": 5983
+    },
+    {
+      "path": "tools/verify_community_profiles.py",
+      "sha256": "a2ff346d4c917cc7eff5e5b65b234c59838c85053fb300c64753b59683c05bb9",
+      "bytes": 4254
+    }
+  ]
+}

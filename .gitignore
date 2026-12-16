@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+work/
+outputs/
+*.egg-info/
+dist/
+build/
+native/private/
+native/*-data/
+native/integration-runs/
+*.log
+*.log.*
+*.dmp
+.venv/
+.pytest_cache/
+design/
+
+# The Orca fork has its own Git history. This repository carries its reviewable
+# patch and pinned revision; do not accidentally embed a nonportable Git link.
+native/*
+!native/patches/
+!native/context-tests/
+!native/perl-provenance.json
+!native/source.json
+!native/profiles/

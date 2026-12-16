@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orca-kinship-tools"
+version = "0.1.0"
+description = "Route OrcaSlicer project plates to different printer profiles"
+maintainers = [{name = "mmalpartida"}, {name = "Masterful Creations STEAM Academy"}]
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+native-tests = ["Pillow>=10"]
+
+[project.urls]
+Source = "https://github.com/Masterful-Creations/orca-kinship"
+Issues = "https://github.com/Masterful-Creations/orca-kinship/issues"
+Maintainer = "https://github.com/mmalpartida"
+
+[project.scripts]
+orca-kinship-tools = "orca_kinship.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["orca_kinship*"]
+
+[tool.setuptools.package-data]
+orca_kinship = ["data/*.json"]

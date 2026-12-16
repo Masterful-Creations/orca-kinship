@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/OrcaSlicer/OrcaSlicer.git",
+  "upstream_revision": "74449c731fb5ebcbb13dd950aa2016feef83a76c",
+  "patch": "patches/orca-kinship.patch",
+  "notes": "Apply the cumulative patch to upstream_revision. Run the build script to copy the settings catalog and Windows release metadata into the native resources.",
+  "wave_overhangs": {
+    "repository": "https://github.com/dennisklappe/OrcaSlicer-WaveOverhangs",
+    "revision": "0e44f2bcef5e38c84607f3c955a03629342cdc32",
+    "license": "AGPL-3.0-or-later",
+    "adaptation": "Selective native port to the pinned Orca base; neon green Preview role persisted in G-code TYPE comments and verified by cantilever export/reload tests. Original algorithm attribution retained in source, tooltip, License Info and THIRD_PARTY.md."
+  },
+  "snapmaker": {
+    "repository": "https://github.com/Snapmaker/OrcaSlicer",
+    "revision": "bac6fd5c1e1c23ddf057cf6471ba4ed7ed621c4c",
+    "tag": "v2.4.1",
+    "license": "AGPL-3.0",
+    "firmware_repository": "https://github.com/Snapmaker/u1-klipper",
+    "firmware_revision": "7ac453b50fe6779b2ec0b759038a17da5e6d671d",
+    "moonraker_repository": "https://github.com/Snapmaker/u1-moonraker",
+    "moonraker_revision": "ed7b3752a9a938c87ee086f3b7b21a9352a2a0c9",
+    "adaptation": "Native assigned-plate U1 preprint options, four-head controls, printer-backed filament handling preferences, robust multi-color filament sync, supported official color swatches, polished two-, three- and four-component blend editing with guided height-curve controls and bounded physical-color recipe search. Numeric firmware machine states guard printing and device commands. Full Spectrum advanced modes, flow grouping and cloud services remain separate work; see docs/snapmaker-features.md."
+  },
+  "mesh_optimization": {
+    "implementation": "Feature-preserving quadric edge collapse with optional Taubin-style smoothing, fixed crease and boundary vertices, and whole-triangle CGAL polyhedral-envelope constraints in print millimeters. Display-only meshes keep slicing and exported geometry unchanged.",
+    "documentation": "docs/mesh-optimization.md"
+  }
+}
