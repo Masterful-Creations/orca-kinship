@@ -6,7 +6,7 @@
   "license": "AGPL-3.0",
   "repository": "https://github.com/Masterful-Creations/orca-kinship",
   "hash_scope": "Exact exported file bytes before Git line-ending normalization.",
-  "created_at": "2026-12-16T17:30:29.098143+00:00",
+  "created_at": "2026-12-16T19:39:28.666012+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -44,6 +44,11 @@
       "bytes": 6706
     },
     {
+      "path": "SECURITY.md",
+      "sha256": "90f4954fc6e6d54f63c6614a399b082c1aebb0d2a0a306bcc9186cf8aa8c0609",
+      "bytes": 1528
+    },
+    {
       "path": "THIRD_PARTY.md",
       "sha256": "3bc6c8cd042eb9d536268cc8a61dbdae7871f2a01321662dcaf73dfa2056af84",
       "bytes": 3675
@@ -55,23 +60,23 @@
     },
     {
       "path": "assets/branding/orca-kinship-icon.ico",
-      "sha256": "549d35842d0c900c1804506ece41a5187e5fb542d67c60299ce13f64fc747f9d",
-      "bytes": 63889
+      "sha256": "7dd098b8a20b624214fae84c70dccac027be59a04bd3b804cefe2565edbd8245",
+      "bytes": 76095
     },
     {
       "path": "assets/branding/orca-kinship-icon.png",
-      "sha256": "945d435e1011261cd1bf9374da2c132c5ff54fe9f2bb862a18c9500373863b53",
-      "bytes": 573703
+      "sha256": "4d776983b6efabcf3bc16dcc926235967c39cb2b687646e256c306d25bee6f88",
+      "bytes": 488536
     },
     {
       "path": "assets/branding/orca-kinship-logo.png",
-      "sha256": "f31a248cc6ebc985cbe49b2abfeabbbe35f6fa760863369af24e28094a7fb688",
-      "bytes": 286297
+      "sha256": "0446f4391e6c513ac4afba83864ddb5cbd67880d07493764c1ae50d76a60eea9",
+      "bytes": 314345
     },
     {
       "path": "assets/branding/orca-kinship-logo.svg",
-      "sha256": "799c622fdadbec68523d23d4233449bc5346e1b02e56212c6db1df7d8b9319e0",
-      "bytes": 765771
+      "sha256": "fe4e7c7402643bf40580ee6b4be50ae2b2b1ffa44b5ccc8e214e71c26ad71907",
+      "bytes": 652215
     },
     {
       "path": "docs/OrcaSlicer-LICENSE.txt",
@@ -220,8 +225,8 @@
     },
     {
       "path": "native/patches/orca-kinship.patch",
-      "sha256": "4d6ff31536f1ac5ca396f04379951329740a5f3e85ae43d4b2e99b85d9869a01",
-      "bytes": 1685636
+      "sha256": "39bfda9aebe61f4b0be27ac3e705894e57e169bdb0501ecc93eeaa316785e9c5",
+      "bytes": 1701222
     },
     {
       "path": "native/perl-provenance.json",
