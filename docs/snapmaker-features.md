@@ -25,8 +25,9 @@ For an assigned U1 plate, **Print plate** opens a native pre-print dialog with:
 - Bed leveling, extrusion flow calibration and timelapse choices, remembered per
   saved printer connection.
 - Rejection of duplicate heads, empty slots and reported nozzle mismatches.
-- A further confirmation when the selected loaded material or color differs
-  from the sliced filament.
+- A confirmation if material differs or a requested color is unknown or
+  visibly different. Small color differences within 10 RGB distance units
+  skip the extra color prompt. Confirm the loaded spools before starting.
 
 Each queued job owns its connection, G-code, options and confirmed filament
 snapshot. Switching to another plate cannot change a queued job. Immediately

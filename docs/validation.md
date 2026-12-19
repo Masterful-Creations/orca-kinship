@@ -1,51 +1,37 @@
-# What was tested in 2.5.4-preview.22
+# What was tested in 2.5.4-preview.32
 
-This experimental preview targets Windows x64. The printer tests used local
-simulators and disposable settings. They verify software behavior. Physical
-prints, live printer connections and builds for macOS or Linux remain unverified
-for this version.
+The Windows x64 development build passed 927 checks using isolated settings.
+The native application tests include extra test controls that are disabled in
+the shipping build. Counts refer to checks within workflows.
 
-## Application workflows
+| Workflow | Checks | Coverage |
+| --- | ---: | --- |
+| Family View | 201 | Simulated printers and a confirmed loopback start, queues, history, batches, reprints, estimates, maintenance, camera warnings and cleanup safeguards |
+| Nozzle switching | 195 | Inherited and explicit dimensions, switching, saving and reopening |
+| Plate workflows | 483 | Editing, persistence, dispatch to simulated endpoints, refusal and confirmation |
+| Threaded connectors | 48 | Cutting, undo, redo, saving and reopening |
 
-| Workflow | What the tests check |
-| --- | --- |
-| Startup | Start with a blank workspace or open an explicitly selected project. |
-| Plate switching and dispatch | Restore printer settings after reopening, reject mismatches and handle busy printers using a simulated endpoint. |
-| Four-printer project | Switch between a Thinker X400, Snapmaker U1, Centauri Carbon with Klipper and Elegoo Neptune 3 Max. Preserve geometry and tool assignments. |
-| Setup and nozzles | Restore the saved printer after restart and keep compatible overrides when changing nozzles. |
-| Project persistence | Check clean launch, save, reopen, unsaved edits and changes of plate. |
-| Family View | Decode three test streams, refresh a snapshot-only camera and stop hidden previews. |
-| Settings guide | Load all five goal catalogs without changing the source project. |
-| Mesh optimization | Compare display-only and applied geometry, invalidate previews and exercise undo and redo. |
-| Cut | Save and reopen plug, dowel, snap and threaded joints. |
-
-All 13 workflows passed. The application tests use the same native code
-as the preview with extra test controls. The shipping build excludes those
-controls. See [how to run the tests](building-native.md#isolated-application-tests).
-
-## Native and Python suites
-
-All 2,905 selected native tests passed on an interactive Windows desktop.
-The native run excludes the upstream `NotWorking` and `RequiresApp` groups.
-A background VM session passed 2,904 cases. A dialog repaint check failed
-there and passed three times with the same executable on a desktop.
-
-All 19 Python tests passed with the native checkout present. Running the
-tests from a source archive alone skips the comparison with the reconstructed
-native catalog. [Build and test instructions](building-native.md#full-windows-regression-run)
-cover the prerequisites.
+Three focused native suites passed 409 assertions covering mixed filament,
+plate printer context and Snapmaker printing. The screw-hole geometry checks
+covered 49 cutters. The Python suite passed 19 tests with native sources
+present. See [test instructions](building-native.md#isolated-application-tests).
 
 ## Windows installer
 
-On Windows 11 we checked fresh installation, both shortcuts, same-version
-reinstall, upgrade from 2.5.3-preview.19 and removal. All 18,909 installed files
-matched their hashes. Settings, a custom preset and a user file survived.
-Four cached Python modules from the old installer remained after upgrade
-and removal. The uninstaller leaves files outside its manifest in place.
+Setup tests use a disposable profile to check the backup, silent downgrade
+refusal and stopping when the backup fails. A local upgrade from preview.31
+preserved settings and user profiles. The installed app opened an isolated
+blank project, loaded its bundled runtime and closed cleanly.
 
-## Before printing
+## Limits
 
-Use a copy of an important project. Check the selected printer, bed,
-nozzle, tool mapping, firmware dialect and sliced output. Older slicers
-may ignore the additional plate data. Report issues using the
-[contribution guide](../CONTRIBUTING.md).
+The printer fixtures use local simulators. Camera Watch tests use synthetic
+frames. These checks cannot establish real-world detection accuracy, physical
+thread fit or successful live printing. Mixed-filament and U1 mapping tests
+cover separate software paths. Verify the mapping on your machine. Printer
+cleanup was tested with simulated files only. No macOS or Linux build was
+qualified for this preview.
+
+Use copies of important projects. Older slicers may ignore plate-specific
+data. See the [rollback instructions](windows-installer.md#upgrade-and-rollback)
+and [contribution guide](../CONTRIBUTING.md).

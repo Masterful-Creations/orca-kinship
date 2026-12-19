@@ -20,6 +20,9 @@ heat-set inserts, captive nuts and head recesses, with hardware references and
 a test-fit workflow. Each topic includes a labeled vector diagram showing the
 fastener fit. This reference can be read before assigning a plate setup.
 
+Scaling an object also scales its screw holes. Review the warning and check
+the resulting dimensions against your hardware before printing.
+
 ## Recover a failed print
 
 In Preview, drag the upper handle of the vertical layer slider to the last

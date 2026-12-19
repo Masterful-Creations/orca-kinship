@@ -9,7 +9,7 @@ In the download directory, compare the full hash with the line for the same
 installer. If the values differ, stop and download a fresh copy.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\Orca-Kinship-2.5.4-preview.22-Windows-x64-Setup.exe
+Get-FileHash -Algorithm SHA256 .\Orca-Kinship-2.5.4-preview.32-Windows-x64-Setup.exe
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -31,8 +31,25 @@ Uninstall is available through Windows Installed apps and the Start menu. It
 removes only packaged files and its own shortcuts, preserving user settings and
 additional files placed in the installation folder.
 
-Close Kinship before updating or removing it. Back up your presets before
-trying a preview. An upgrade from 2.5.3-preview.19 can leave four Python
+## Upgrade and rollback
+
+Close Kinship before updating. Keep the old installer and a separate copy of
+`%APPDATA%\OrcaKinship`, including the queue, archived slices and history.
+Treat backups as private because they may include credentials and designs.
+
+When existing data is present, preview.32 Setup copies it to
+`%LOCALAPPDATA%\OrcaKinship\Backups\setup-2.5.4-preview.32-<id>\data`
+before replacing application files. Caches, logs, the Python directory and lock
+files are excluded. If copying fails, Setup stops. This snapshot covers data only.
+Setup prompts before a downgrade and refuses a silent downgrade.
+
+Recording an inspection verdict writes queue format 5. Earlier builds cannot
+open that format. For rollback, first save a separate copy of the newer data.
+Close Kinship, reinstall your previous version and restore its matching data
+folder before opening it. Check actual printer jobs before resuming work.
+An older snapshot may still list jobs that have already printed.
+
+An upgrade from 2.5.3-preview.19 can leave four Python
 cache files behind after uninstall. See [installer coverage](validation.md#windows-installer).
 
 ## Build an installer
@@ -68,14 +85,17 @@ hash generation run again. The default still creates a fresh staging directory.
 The version and channel come from `packaging/windows/release.json`. The same
 metadata is packaged in `resources/kinship/build-info.json` and displayed in
 the application title and About dialog. The current unified version is
-`2.5.4-preview.22`.
+`2.5.4-preview.32`.
 
 ## Check the package
 
-Build release candidates under a neutral Windows account. Dependencies
-can embed build paths, so build them under that account too. In the example
-below, set `$stage` to the folder containing `build-report.json`. Use the actual
-build account name for the path check.
+With NSIS in the location above, run `python tools/test_windows_upgrade.py`.
+It exercises the snapshot and downgrade rules on disposable data.
+
+Use neutral paths for the application and dependencies. Either build under a
+neutral account or keep all compiler inputs outside personal profile folders. In the example
+below, set `$stage` to the folder containing `build-report.json`. Allow only a
+neutral profile name if one was used.
 
 ```powershell
 python tools/check_windows_build_paths.py "$stage/payload" --allow-profile Builder
@@ -86,7 +106,7 @@ installation with no existing Kinship installation or shortcuts. The following
 test runs the actual installer and uninstaller.
 
 ```powershell
-python tools/test_windows_installer.py "$stage/Orca-Kinship-2.5.4-preview.22-Windows-x64-Setup.exe"
+python tools/test_windows_installer.py "$stage/Orca-Kinship-2.5.4-preview.32-Windows-x64-Setup.exe"
 ```
 
 Check the shortcut targets, embedded Python, normal launch and exit, then

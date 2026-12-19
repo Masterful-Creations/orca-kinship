@@ -20,6 +20,9 @@ VIAddVersionKey "LegalCopyright" "OrcaSlicer contributors and Masterful Creation
 !include LogicLib.nsh
 !include x64.nsh
 !include WinVer.nsh
+!include WordFunc.nsh
+!include StrFunc.nsh
+${StrRep}
 
 !define MUI_ABORTWARNING
 !define MUI_ICON "${PAYLOAD}\OrcaKinship.ico"
@@ -76,6 +79,37 @@ Function CheckWebView2
   ${EndIf}
 FunctionEnd
 
+Function SnapshotKinship
+  ; A previous release's data may include newer formats. Never silently downgrade.
+  ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OrcaKinship" "DisplayVersion"
+  StrCmp $0 "" backup_data
+  ${StrRep} $1 "$0" "-preview." "."
+  ${VersionCompare} "$1" "${APP_FILE_VERSION}" $2
+  StrCmp $2 1 0 backup_data
+  MessageBox MB_YESNO|MB_DEFBUTTON2|MB_ICONEXCLAMATION "A newer Kinship ($0) is installed. Older versions may be unable to read your queue and history. Install ${APP_VERSION} anyway?" /SD IDNO IDYES backup_data
+  Abort
+
+  backup_data:
+  IfFileExists "$APPDATA\OrcaKinship\*.*" 0 snapshot_done
+  System::Call 'kernel32::GetTickCount64() l .r0'
+  StrCpy $1 "$LOCALAPPDATA\OrcaKinship\Backups\setup-${APP_VERSION}-$0"
+  IfFileExists "$1\*.*" snapshot_failed
+  ClearErrors
+  CreateDirectory "$1"
+  IfErrors snapshot_failed
+  DetailPrint "Backing up settings, profiles and farm data to $1\data"
+  nsExec::ExecToStack '"$SYSDIR\robocopy.exe" "$APPDATA\OrcaKinship" "$1\data" /E /XJ /R:1 /W:1 /NFL /NDL /NP /XD cache log python /XF *.lock'
+  Pop $2
+  Pop $3
+  StrCmp $2 "error" snapshot_failed
+  StrCmp $2 "timeout" snapshot_failed
+  IntCmp $2 8 snapshot_failed snapshot_done snapshot_failed
+  snapshot_failed:
+  MessageBox MB_ICONSTOP "Could not back up Kinship data. Check free space and access to $LOCALAPPDATA\OrcaKinship\Backups. Nothing was installed." /SD IDOK
+  Abort
+  snapshot_done:
+FunctionEnd
+
 Section "Orca Kinship" ApplicationSection
   SectionIn RO
   SetShellVarContext current
@@ -105,6 +139,7 @@ Section "Orca Kinship" ApplicationSection
   ${EndIf}
   FileClose $0
   install_files:
+  Call SnapshotKinship
   SetOutPath "$INSTDIR"
   File /r "${PAYLOAD}\*"
   Call CheckWebView2

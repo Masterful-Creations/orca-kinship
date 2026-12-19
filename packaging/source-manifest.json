@@ -6,7 +6,7 @@
   "license": "AGPL-3.0",
   "repository": "https://github.com/Masterful-Creations/orca-kinship",
   "hash_scope": "Exact exported file bytes before Git line-ending normalization.",
-  "created_at": "2026-12-16T19:39:28.666012+00:00",
+  "created_at": "2026-12-19T09:11:12.729715+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "26b3ad3c1311238e30e212331c37329765f73ce583a3e25a6d7a084f8db1d8e5",
-      "bytes": 6706
+      "sha256": "83da375efc851b48eaef3f5ebf23f02c1c8c436740f7d86dab476ad873cb43ca",
+      "bytes": 7544
     },
     {
       "path": "SECURITY.md",
@@ -85,8 +85,8 @@
     },
     {
       "path": "docs/building-native.md",
-      "sha256": "6ff2a72142ed5b4879734058f095b8013ef958a6453c8b8abcc63aabb75738ec",
-      "bytes": 5507
+      "sha256": "c1a52e4712bf6b792ef7c5ed7b8506f217cdc672c36a30e7b116d076d10d276a",
+      "bytes": 5588
     },
     {
       "path": "docs/community-recommendations.md",
@@ -104,9 +104,14 @@
       "bytes": 5249
     },
     {
+      "path": "docs/preview-32.md",
+      "sha256": "3cc2ff5fc131dc25009d0c075a4b48e2c15c2b58a114669e3034b59a9875269b",
+      "bytes": 3818
+    },
+    {
       "path": "docs/print-tools.md",
-      "sha256": "54c381ac69567bf7252afbabc17eddc8f969d9d7768b452a6fb8014ae89de9ab",
-      "bytes": 3116
+      "sha256": "3994a4e933f286414042a69364fcc5228f4084e0f49a9a4f94a2c5b28d0fb70b",
+      "bytes": 3257
     },
     {
       "path": "docs/printer-connection-parity.md",
@@ -115,8 +120,8 @@
     },
     {
       "path": "docs/project-settings-family-view.md",
-      "sha256": "56a6d96d56fe2452697b0202761267cef41f7aa5b11c7e679563b5a700e6b1f9",
-      "bytes": 4826
+      "sha256": "7e1384b318c1893db398dccea5d5df845e9da9d9578525e10c4c9310b8421ba1",
+      "bytes": 29969
     },
     {
       "path": "docs/prusaslicer-3-assessment.md",
@@ -125,18 +130,18 @@
     },
     {
       "path": "docs/snapmaker-features.md",
-      "sha256": "d36244dba5f47aa21aa0ca0e7a1c7c79426fbdd21b2e31429c030d900e675877",
-      "bytes": 8582
+      "sha256": "f3080ad99a9201435b7de37955dc13f108baf2af0dfd1746eb2a4d896aa8c578",
+      "bytes": 8698
     },
     {
       "path": "docs/validation.md",
-      "sha256": "95f313fee1bc50fdf074dcfadb8a28e44ee1798e853f5f048c0e658b4ed7ddf4",
-      "bytes": 2836
+      "sha256": "01de887920b93d31d4d506e9aa7e8b789a5002dc5b676342605bd8d5b21fff05",
+      "bytes": 2000
     },
     {
       "path": "docs/windows-installer.md",
-      "sha256": "243c798ce4cd802b2c991ba0eb44e03ce3214699afbf81cd55fa786c97227cc4",
-      "bytes": 4497
+      "sha256": "6ac0fe9cb53bcbca38f1ceab1a2da6202187849ecd0dd9ac0886cfdc997e4c09",
+      "bytes": 5554
     },
     {
       "path": "examples/README.md",
@@ -225,8 +230,8 @@
     },
     {
       "path": "native/patches/orca-kinship.patch",
-      "sha256": "39bfda9aebe61f4b0be27ac3e705894e57e169bdb0501ecc93eeaa316785e9c5",
-      "bytes": 1701222
+      "sha256": "5a5443d7c901721227dcd04feb50cce008163f8b7e0f597ecc504135d1216056",
+      "bytes": 2091660
     },
     {
       "path": "native/perl-provenance.json",
@@ -270,13 +275,13 @@
     },
     {
       "path": "packaging/windows/OrcaKinship.nsi",
-      "sha256": "81b6f3bf00f431988d8f2378d44b2c86ad4537d8053b6159fd08a31ac335de55",
-      "bytes": 7117
+      "sha256": "c1563963e2badc89bb51538ad3c1fd054faf3e6694705df5d0a6caeed25c2335",
+      "bytes": 8680
     },
     {
       "path": "packaging/windows/release.json",
-      "sha256": "8730868ff028618b976296629160789ead01b493f11d963ff7244d0371dfe629",
-      "bytes": 1039
+      "sha256": "33d9de37b2f169f25badb90feeb8738db954ccb8350cf19286e68648af949ef2",
+      "bytes": 1599
     },
     {
       "path": "pyproject.toml",
@@ -365,8 +370,8 @@
     },
     {
       "path": "tools/test_native_family.py",
-      "sha256": "7f6f450c79e10ab0fdb79ac3b67797085c0f67d7b2654174890793ad2d051c6a",
-      "bytes": 15072
+      "sha256": "328efc8e8ab2ad56601d7736cd5aa1ef14d2944069e731539db190e5978ccdc2",
+      "bytes": 22598
     },
     {
       "path": "tools/test_native_fleet.py",
@@ -427,6 +432,11 @@
       "path": "tools/test_windows_installer.py",
       "sha256": "1029c0ce5f41addfe206117ae7a1f05ecbb9e7df348f5a14ea9bdeb965d8cd9b",
       "bytes": 5983
+    },
+    {
+      "path": "tools/test_windows_upgrade.py",
+      "sha256": "3bc81f022985066c4edb35d1bafa50942641b646d3daff0bac40b936506cd6eb",
+      "bytes": 3394
     },
     {
       "path": "tools/verify_community_profiles.py",

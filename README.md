@@ -14,7 +14,11 @@ and single tool. Click the badge and the U1's 270 mm bed, four tools and filamen
 assignments return. Save the project, reopen it tomorrow, and both setups are
 still there.
 
-**2.5.4-preview.22 · Experimental Windows x64 preview** · [Try it](#try-the-windows-preview) · [Build from source](docs/building-native.md) · [Test coverage](#validation-and-current-limits)
+**2.5.4-preview.32 · Experimental Windows x64 preview** · [Try it](#try-the-windows-preview) · [Build from source](docs/building-native.md) · [Test coverage](#validation-and-current-limits)
+
+**New in [preview.32](docs/preview-32.md)** · Queue sliced plates, plan work across
+printers and track an order from the first run through inspection and reprints.
+[Back up your queue before upgrading](docs/windows-installer.md#upgrade-and-rollback).
 
 ## What Kinship adds to OrcaSlicer 2.5.4
 
@@ -27,6 +31,9 @@ physical machine should receive each plate.
 | Use several printers in one project | **Slicing printer profile** chooses the slicing profile for each plate. **Send to printer** picks the physical machine separately. Device and the camera follow that choice. |
 | Change one plate without disturbing the others | Share process settings across the project, then keep [plate-specific overrides](docs/project-settings-family-view.md). Review the actual nozzle and layer heights before slicing. |
 | Check on several prints at once | [Family View](docs/project-settings-family-view.md#family-view) shows printer status, remaining time and live video or snapshots side by side on supported printers. |
+| Plan the next shift | [Queue sliced plates](docs/project-settings-family-view.md#persistent-print-queues), compare estimated finish times and schedule compatible printers. You confirm every start. |
+| Print a batch | Track requested quantities, inspect each run and retry rejected plates. Review material estimates, costs and maintenance reminders. |
+| Reuse a successful slice | Search the [print library](docs/project-settings-family-view.md#print-library-and-reprints) by tag, material or result. **Queue reprint** makes an independent copy. |
 | Match a Snapmaker U1 job to loaded spools | [U1 pre-print checks](docs/snapmaker-features.md) match filaments to the four heads by material, nozzle size and color. Review mismatches before printing. |
 
 ### Even if you use one printer
@@ -42,7 +49,7 @@ physical machine should receive each plate.
 ## Try the Windows preview
 
 1. Download the Windows x64 installer and `SHA256SUMS.txt` from
-   [Releases](https://github.com/Masterful-Creations/orca-kinship/releases).
+   [the preview.32 release](https://github.com/Masterful-Creations/orca-kinship/releases/tag/v2.5.4-preview.32).
    The installer is unsigned. [Compare the checksum](docs/windows-installer.md#verify-the-download)
    before running it.
 2. Back up your presets and use a copy of an existing project. Kinship installs

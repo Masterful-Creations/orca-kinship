@@ -1,6 +1,6 @@
 {
-  "version": "2.5.4-preview.22",
-  "windows_product_version": "2.5.4.22",
+  "version": "2.5.4-preview.32",
+  "windows_product_version": "2.5.4.32",
   "channel": "unified",
   "features": [
     "project-settings",
@@ -32,6 +32,28 @@
     "four-component-mixed-filaments",
     "four-color-recipes",
     "polished-mixed-filament-editor",
-    "screw-holes"
+    "screw-holes",
+    "family-view-2",
+    "persistent-print-queues",
+    "smart-scheduling",
+    "farm-timeline",
+    "print-notifications",
+    "print-history",
+    "batch-production",
+    "material-aware-scheduling",
+    "printer-readiness",
+    "filament-estimates",
+    "batch-preparation",
+    "print-library",
+    "searchable-archives",
+    "one-click-reprints",
+    "production-analytics",
+    "operating-costs",
+    "profit-estimates",
+    "printer-health",
+    "preventive-maintenance",
+    "service-history",
+    "local-ai-camera-watch",
+    "strand-anomaly-alerts"
   ]
 }

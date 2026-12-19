@@ -109,9 +109,10 @@ disposable settings, use simulated printers and save results under
 $exe = "$build/app/src/Release/orca-pod-integration-qa.exe"
 python tools/test_native_plates.py --exe $exe --dispatch-test
 python tools/test_native_fleet.py --exe $exe --connections examples/loopback-connections.json --skip-live-dashboards
-python tools/test_native_family.py --exe $exe
+python tools/test_native_family.py --exe $exe --queued-start
+python tools/test_native_nozzle_switch.py --exe $exe --checks nozzles
 python tools/test_native_mesh_optimization.py --exe $exe
-python tools/test_native_cut.py --exe $exe --type thread
+python tools/test_native_cut.py --exe $exe --threads
 ```
 
 The integration builds use the existing `ORCA_POD_INTEGRATION_TESTS` flag.
