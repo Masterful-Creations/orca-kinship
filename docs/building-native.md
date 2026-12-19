@@ -98,6 +98,16 @@ if ($LASTEXITCODE) { throw 'Native test failures' }
 python -B -m unittest discover -s tests
 ```
 
+### Preset sync tests
+
+After building `libslic3r_tests` above, run the focused checks from the same
+PowerShell session. They use temporary preset files and require no sign-in.
+
+```powershell
+& "$build/app/tests/libslic3r/Release/libslic3r_tests.exe" "[LocalPresetSync]"
+if ($LASTEXITCODE) { throw 'Preset sync tests failed' }
+```
+
 ## Isolated application tests
 
 Use a separate test executable with a suffix. These commands create

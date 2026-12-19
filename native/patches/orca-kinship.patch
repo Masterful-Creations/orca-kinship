@@ -18418,7 +18418,7 @@ index c2d35e472..d589c5985 100644
      _render_3d_navigator();
  
 diff --git a/src/slic3r/GUI/GUI_App.cpp b/src/slic3r/GUI/GUI_App.cpp
-index b2dad99a5..756c8a07c 100644
+index b2dad99a5..ed530f0f9 100644
 --- a/src/slic3r/GUI/GUI_App.cpp
 +++ b/src/slic3r/GUI/GUI_App.cpp
 @@ -6,6 +6,9 @@
@@ -18439,19 +18439,23 @@ index b2dad99a5..756c8a07c 100644
  #include <boost/filesystem/exception.hpp>
  #include <boost/locale/encoding_utf.hpp>
  #include <boost/log/detail/native_typeof.hpp>
-@@ -199,6 +203,11 @@
+@@ -199,6 +203,15 @@
  #include "3DScene.hpp"
  #include "MainFrame.hpp"
  #include "Plater.hpp"
 +#ifdef ORCA_POD_NATIVE_PLATES
 +#include "OrcaPodDispatch.hpp"
++#include "libslic3r/LocalPresetSync.hpp"
++#include <initializer_list>
++#include <mutex>
++#include <wx/choicdlg.h>
 +#include "MediaPlayCtrl.h"
 +#include "StatusPanel.hpp"
 +#endif
  #include "GLCanvas3D.hpp"
  #include "EncodedFilament.hpp"
  #include "GeneratedConfig.hpp"
-@@ -1062,6 +1071,10 @@ void GUI_App::post_init()
+@@ -1062,6 +1075,10 @@ void GUI_App::post_init()
          BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ", end load_gl_resources";
      }
  
@@ -18462,7 +18466,7 @@ index b2dad99a5..756c8a07c 100644
      plater_->trigger_restore_project(1);
      //#endif
      mainframe->prebuild_pages_when_idle();
-@@ -2752,7 +2765,12 @@ void GUI_App::init_webview_runtime()
+@@ -2752,7 +2769,12 @@ void GUI_App::init_webview_runtime()
  void GUI_App::init_app_config()
  {
  	// Profiles for the alpha are stored into the PrusaSlicer-alpha directory to not mix with the current release.
@@ -18475,7 +18479,7 @@ index b2dad99a5..756c8a07c 100644
  //	SetAppName(SLIC3R_APP_KEY "-alpha");
  //  SetAppName(SLIC3R_APP_KEY "-beta");
  //	SetAppDisplayName(SLIC3R_APP_NAME);
-@@ -3790,6 +3808,10 @@ bool GUI_App::on_init_inner()
+@@ -3790,6 +3812,10 @@ bool GUI_App::on_init_inner()
          load_current_presets();
      }
  
@@ -18486,7 +18490,7 @@ index b2dad99a5..756c8a07c 100644
      if (plater_ != nullptr) {
          plater_->reset_project_dirty_initial_presets();
          plater_->update_project_dirty_from_presets();
-@@ -4176,8 +4198,13 @@ bool GUI_App::on_init_network(bool try_backup)
+@@ -4176,8 +4202,13 @@ bool GUI_App::on_init_network(bool try_backup)
      // Register all printer agents before creating the network agent
      Slic3r::NetworkAgentFactory::register_all_agents();
  
@@ -18502,7 +18506,7 @@ index b2dad99a5..756c8a07c 100644
      // A direct restart_networking() replaces m_agent without deleting it, so a health check in flight
      // on the old agent would still report into the GUI.
      stop_orca_health_check(m_agent);
-@@ -4371,7 +4398,32 @@ void GUI_App::switch_printer_agent()
+@@ -4371,7 +4402,32 @@ void GUI_App::switch_printer_agent()
          return;
  
      const DynamicPrintConfig& config = preset_bundle->printers.get_edited_preset().config;
@@ -18536,7 +18540,7 @@ index b2dad99a5..756c8a07c 100644
  
      // Check if agent is registered
      const PrinterAgentInfo* agent_info_ptr = NetworkAgentFactory::get_printer_agent_info(effective_agent_id);
-@@ -4393,6 +4445,10 @@ void GUI_App::switch_printer_agent()
+@@ -4393,6 +4449,10 @@ void GUI_App::switch_printer_agent()
      // Create new printer agent via registry
      std::shared_ptr<IPrinterAgent> new_printer_agent =
          NetworkAgentFactory::create_printer_agent_by_id(effective_agent_id, cloud_agent, log_dir);
@@ -18547,7 +18551,7 @@ index b2dad99a5..756c8a07c 100644
  
      if (!new_printer_agent) {
          BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": failed to create agent '" << effective_agent_id
-@@ -4404,7 +4460,18 @@ void GUI_App::switch_printer_agent()
+@@ -4404,7 +4464,18 @@ void GUI_App::switch_printer_agent()
      // Compare the registered IDs, not only the implementation pointer. Different registry IDs
      // may intentionally be backed by the same implementation object (especially for plugins).
      const auto current_printer_agent = m_agent->get_printer_agent();
@@ -18567,7 +18571,7 @@ index b2dad99a5..756c8a07c 100644
          // Orca: the agent type is unchanged (e.g. switching between two Moonraker/Klipper
          // printer presets), so the selected machine and the agent's cached device_info still
          // point at the previously active printer preset. Re-select the machine when the new
-@@ -4417,10 +4484,18 @@ void GUI_App::switch_printer_agent()
+@@ -4417,10 +4488,18 @@ void GUI_App::switch_printer_agent()
                  MachineObject* sel = m_device_manager->get_selected_machine();
                  const bool access_code_changed = effective_agent_id == MOONRAKER_PRINTER_AGENT_ID && sel &&
                                                   sel->get_access_code() != config.opt_string("printhost_apikey");
@@ -18587,7 +18591,7 @@ index b2dad99a5..756c8a07c 100644
          return;
      }
  
-@@ -4459,6 +4534,45 @@ void GUI_App::select_machine(const std::string& agent_id)
+@@ -4459,6 +4538,45 @@ void GUI_App::select_machine(const std::string& agent_id)
          return;
      }
  
@@ -18633,7 +18637,7 @@ index b2dad99a5..756c8a07c 100644
      // Orca: Bambu printers are not tied to the preset's print_host. Reconnect the one the user last
      // selected, as BambuStudio does at startup: a saved LAN printer now, a cloud printer once the
      // account's machine list arrives. Directly, not through the Device tab's selection flow, which
-@@ -4486,6 +4600,26 @@ void GUI_App::select_machine(const std::string& agent_id)
+@@ -4486,6 +4604,26 @@ void GUI_App::select_machine(const std::string& agent_id)
  
      std::string print_host = host_cfg->opt_string("print_host");
      if (print_host.empty()) {
@@ -18660,7 +18664,7 @@ index b2dad99a5..756c8a07c 100644
          // Orca: a printer bound from the Device tab is kept as a device of the agent rather than in
          // the preset's print_host. Select it when it is the agent's only one, as
          // MainFrame::load_printer_url() does; otherwise nothing is selected until the print dialog
-@@ -4494,6 +4628,7 @@ void GUI_App::select_machine(const std::string& agent_id)
+@@ -4494,6 +4632,7 @@ void GUI_App::select_machine(const std::string& agent_id)
          if (machines.size() == 1 && machines.begin()->second)
              select_dev(machines.begin()->second->get_dev_id());
          return;
@@ -18668,7 +18672,7 @@ index b2dad99a5..756c8a07c 100644
      }
      std::string port = host_cfg->opt_string("printhost_port");
      std::string access_code = host_cfg->opt_string("printhost_apikey");
-@@ -4502,9 +4637,26 @@ void GUI_App::select_machine(const std::string& agent_id)
+@@ -4502,9 +4641,26 @@ void GUI_App::select_machine(const std::string& agent_id)
  
      // Generate dev_id from host and port
      std::string dev_id = MachineObject::dev_id_from_address(print_host, port);
@@ -18695,7 +18699,7 @@ index b2dad99a5..756c8a07c 100644
  
      // Orca: the print dialog blocks a printer whose type differs from the preset's model id, so the
      // type must be that id, not the model name. A model no vendor profile lists has no id; the
-@@ -4518,7 +4670,12 @@ void GUI_App::select_machine(const std::string& agent_id)
+@@ -4518,7 +4674,12 @@ void GUI_App::select_machine(const std::string& agent_id)
          // We use dev_id as dev_ip to store the address (host:port)
          machine.dev_ip = dev_id;
          machine.dev_name = dev_id;
@@ -18709,7 +18713,7 @@ index b2dad99a5..756c8a07c 100644
  
          existing = m_device_manager->insert_local_device(
              machine, "lan", "free", "", access_code);
-@@ -4532,9 +4689,9 @@ void GUI_App::select_machine(const std::string& agent_id)
+@@ -4532,9 +4693,9 @@ void GUI_App::select_machine(const std::string& agent_id)
                 (!existing->has_access_right() || existing->get_access_code() != access_code)) {
          existing->set_access_code(access_code);
      }
@@ -18721,7 +18725,7 @@ index b2dad99a5..756c8a07c 100644
  }
  
  bool GUI_App::dark_mode()
-@@ -7038,6 +7195,16 @@ std::string GUI_App::format_display_version()
+@@ -7038,6 +7199,16 @@ std::string GUI_App::format_display_version()
      if (!version_display.empty()) return version_display;
  
      version_display = SoftFever_VERSION;
@@ -18738,6 +18742,169 @@ index b2dad99a5..756c8a07c 100644
      return version_display;
  }
  
+@@ -7099,9 +7270,73 @@ void  GUI_App::push_notification(const MachineObject* obj, wxString msg, wxStrin
+     }
+ }
+ 
++#ifdef ORCA_POD_NATIVE_PLATES
++static std::string local_review_key(const std::string& account)
++{
++    return "kinship_local_presets_reviewed_" + account;
++}
++
++static bool review_local_presets(MainFrame* mainframe, PresetBundle& bundle, AppConfig& config,
++                                 const std::string& account, std::set<std::string> reserved,
++                                 const std::function<bool()>& active)
++{
++    const auto users = std::filesystem::u8path(data_dir()) / PRESET_USER_DIR;
++    auto candidates = [&] {
++        for (auto* collection : std::initializer_list<PresetCollection*>{
++                 &bundle.printers, &bundle.filaments, &bundle.prints}) {
++            std::lock_guard<PresetCollection> guard(*collection);
++            for (const auto& preset : *collection)
++                reserved.insert(preset.name);
++        }
++        return LocalPresetSync::missing(users, account, reserved);
++    };
++    const auto offered = candidates();
++    if (offered.empty()) return false;
++    wxArrayString labels;
++    for (const auto& item : offered) {
++        const wxString kind = item.kind == "machine" ? _L("Printer") :
++                              item.kind == "filament" ? _L("Filament") : _L("Process");
++        labels.Add(wxString::Format(_L("%s — %s"), kind, from_u8(item.name)));
++    }
++    config.set_bool(local_review_key(account), true);
++    wxMultiChoiceDialog dialog(mainframe,
++        _L("Choose local presets to copy to your OrcaCloud account.\n"
++           "Existing presets and local originals stay unchanged.\n"
++           "You can review these again with Sync Presets."),
++        _L("Sync local presets"), labels);
++    if (dialog.ShowModal() != wxID_OK || !active()) return false;
++    const auto selected = dialog.GetSelections();
++    if (selected.empty()) return false;
++
++    // A save or a deletion may have landed while the dialog was open.
++    const auto current = candidates();
++    std::vector<std::string> files;
++    for (int index : selected) {
++        const auto& item = offered.at(index);
++        if (std::any_of(current.begin(), current.end(), [&](const auto& c) { return c.file == item.file; }))
++            files.push_back(item.file.u8string());
++    }
++    // Use the normal importer to resolve parents, validate settings
++    // and save under the signed-in user without copying sync IDs.
++    if (!files.empty())
++        bundle.import_presets(files, [](const std::string&) { return 0; },
++                              ForwardCompatibilitySubstitutionRule::Enable, config);
++    if (!files.empty()) {
++        bundle.check_and_fix_user_presets_syncinfo(account);
++        bundle.update_compatible(PresetSelectCompatibleType::Never);
++        mainframe->update_side_preset_ui();
++    }
++    if (files.size() != selected.size())
++        show_error(mainframe, _L("Some presets could not be added. Check for name conflicts or missing parent presets, then use Sync Presets again."));
++    return !files.empty();
++}
++#endif
++
+ bool GUI_App::reload_settings()
+ {
+     if (preset_bundle && m_agent) {
++        const auto account = m_agent->get_user_id();
++        const auto generation = m_cloud_delete_queue.generation();
+         // Load user's personal presets
+         std::map<std::string, std::map<std::string, std::string>> user_presets;
+         int result = m_agent->get_user_presets(&user_presets);
+@@ -7110,9 +7345,11 @@ bool GUI_App::reload_settings()
+             return false;
+         }
+         BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << __LINE__ << " cloud user preset number is: " << user_presets.size();
+-        auto refresh_synced_ui = [this, user_presets = std::move(user_presets)]() mutable {
++        auto refresh_synced_ui = [this, account, generation, user_presets = std::move(user_presets)]() mutable {
+             if (is_closing() || !preset_bundle || !app_config || !mainframe)
+                 return;
++            if (generation != m_cloud_delete_queue.generation() || !m_agent || m_agent->get_user_id() != account)
++                return;
+ 
+             // Snapshot each collection's edited config BEFORE any mutation.
+             // load_pending_vendors() via apply_vendor_config() can call select_preset(0)
+@@ -7169,6 +7406,34 @@ bool GUI_App::reload_settings()
+             restore_snapshot(preset_bundle->filaments, filament_snap, "filament");
+             restore_snapshot(preset_bundle->printers, printer_snap, "printer");
+ 
++#ifdef ORCA_POD_NATIVE_PLATES
++            // Offer missing local presets once per account, after a successful pull.
++            // File > Sync Presets explicitly asks for another review.
++            const auto key = local_review_key(account);
++            if (!account.empty() && !app_config->get_bool(key) && m_user_sync_token) {
++                std::set<std::string> reserved;
++                for (const auto& entry : user_presets)
++                    reserved.insert(entry.first);
++                CallAfter([this, account, generation, key, reserved = std::move(reserved),
++                           token = std::weak_ptr<int>(m_user_sync_token)]() mutable {
++                    auto active = [&] {
++                        return !is_closing() && !token.expired() && m_agent && app_config && preset_bundle && mainframe &&
++                               !app_config->get_stealth_mode() && generation == m_cloud_delete_queue.generation() &&
++                               m_agent->is_user_login() && account == m_agent->get_user_id() &&
++                               account == app_config->get("preset_folder");
++                    };
++                    if (!active() || app_config->get_bool(key)) return;
++                    try {
++                        if (review_local_presets(mainframe, *preset_bundle, *app_config, account, std::move(reserved), active))
++                            m_sync_user_presets_now.store(true, std::memory_order_release);
++                    } catch (const std::exception& e) {
++                        BOOST_LOG_TRIVIAL(error) << "Local preset review failed: " << e.what();
++                        show_error(mainframe, _L("Could not finish reviewing local presets. Try Sync Presets again."));
++                    }
++                });
++            }
++#endif
++
+             // Orca: settings changed, refresh ui to reflect the new preset values
+             mainframe->update_side_preset_ui();
+             for (auto tab : tabs_list) {
+@@ -8104,9 +8369,13 @@ void GUI_App::start_sync_user_preset(bool with_progress_dlg)
+ 
+             finishFn(ret == 0);
+ 
+-            // Queued after the refresh reload_settings() queues, so it runs once the pulled presets are loaded.
+-            if (ret == 0 && m_agent && !t.expired() && reload_settings())
+-                CallAfter([this, t] {
++            // Apply the cloud snapshot before the first upload. Otherwise a new
++            // preset can receive its server ID while the older snapshot is still
++            // queued, making the refresh mistake it for a remote deletion.
++            if (ret == 0 && m_agent && !t.expired() && reload_settings()) {
++                auto applied = std::make_shared<std::atomic<bool>>(false);
++                CallAfter([this, t, applied] {
++                    applied->store(true, std::memory_order_release);
+                     // A stopped or restarted sync: the next sync, if one starts, pulls the presets again.
+                     if (t.expired() || is_closing())
+                         return;
+@@ -8114,6 +8383,11 @@ void GUI_App::start_sync_user_preset(bool with_progress_dlg)
+                     if (m_legacy_filament_check_due)
+                         check_legacy_user_filament_presets(false);
+                 });
++                // Shutdown joins this worker on the UI thread after expiring t.
++                while (!t.expired() && !applied->load(std::memory_order_acquire))
++                    std::this_thread::sleep_for(std::chrono::milliseconds(50));
++                if (t.expired()) return;
++            }
+ 
+             // For orca specific syncing
+             auto orca_agent = std::dynamic_pointer_cast<OrcaCloudServiceAgent>(m_agent->get_cloud_agent());
+@@ -8351,6 +8625,11 @@ void GUI_App::restart_sync_user_preset()
+     if (m_sync_user_preset_dlg_active)
+         return;
+ 
++#ifdef ORCA_POD_NATIVE_PLATES
++    if (m_agent && m_agent->is_user_login() && !app_config->get_stealth_mode())
++        app_config->set_bool(local_review_key(m_agent->get_user_id()), false);
++#endif
++
+     if (!m_user_sync_token) {
+         // No sync running. If a restart helper is already in flight it will
+         // start the new sync once the old thread is joined — don't race it.
 diff --git a/src/slic3r/GUI/GUI_Factories.cpp b/src/slic3r/GUI/GUI_Factories.cpp
 index 5f878f110..f7894008d 100644
 --- a/src/slic3r/GUI/GUI_Factories.cpp
@@ -42745,3 +42912,186 @@ new file mode 100644
 +    REQUIRE(snapmaker_color_distance("#000000", "FFFFFFFF").value() == 195075U);
 +    REQUIRE_FALSE(snapmaker_color_distance("not a color", "#FFFFFF"));
 +}
+diff --git a/src/libslic3r/LocalPresetSync.hpp b/src/libslic3r/LocalPresetSync.hpp
+new file mode 100644
+index 000000000..e954f6fb1
+--- /dev/null
++++ b/src/libslic3r/LocalPresetSync.hpp
+@@ -0,0 +1,80 @@
++#pragma once
++
++#include <algorithm>
++#include <filesystem>
++#include <fstream>
++#include <set>
++#include <string>
++#include <vector>
++
++#include <nlohmann/json.hpp>
++
++namespace Slic3r::LocalPresetSync {
++
++struct Candidate {
++    std::string name;
++    std::string kind;
++    std::filesystem::path file;
++    bool root;
++};
++
++// The cloud indexes all three kinds by name. Even a profile whose vendor
++// could not be loaded locally must reserve its name.
++inline std::vector<Candidate> missing(const std::filesystem::path& users, const std::string& account,
++                                      std::set<std::string> reserved)
++{
++    namespace fs = std::filesystem;
++    if (account.empty() || account == "default" || account == "." || account == ".." ||
++        account.find_first_of("/\\:") != std::string::npos)
++        return {};
++
++    const auto local = users / "default";
++    const auto target = users / fs::u8path(account);
++    std::vector<Candidate> result;
++    if (fs::is_symlink(local) || fs::is_symlink(target))
++        return result;
++
++    // Root presets live under base/. Never scan other accounts or bundles.
++    for (const char* subdir : {"base", ""}) {
++        for (const char* kind : {"machine", "filament", "process"}) {
++            const auto dir = local / kind / subdir;
++            const auto dest = target / kind;
++            if (!fs::is_directory(dir) || fs::is_symlink(local / kind) || fs::is_symlink(dir) ||
++                fs::is_symlink(dest) || fs::is_symlink(dest / "base"))
++                continue;
++            for (const auto& entry : fs::directory_iterator(dir)) {
++                const auto& path = entry.path();
++                if (entry.is_symlink() || !entry.is_regular_file() || path.extension() != ".json")
++                    continue;
++                const auto name = path.stem().u8string();
++                if (reserved.count(name) || name.empty() || name.find_first_of("/\\:") != std::string::npos)
++                    continue;
++                // An orphaned .info may represent a deletion awaiting sync.
++                const auto info = fs::path(path.filename()).replace_extension(".info");
++                if (fs::exists(dest / path.filename()) || fs::exists(dest / "base" / path.filename()) ||
++                    fs::exists(dest / info) || fs::exists(dest / "base" / info))
++                    continue;
++                std::ifstream input(path);
++                const auto doc = nlohmann::json::parse(input, nullptr, false);
++                if (!doc.is_object() || !doc.contains("name") || doc["name"] != name ||
++                    !doc.contains("from") || doc["from"] != "User" || !doc.contains("version"))
++                    continue;
++                const std::string type = kind;
++                if (doc.contains("printer_settings_id") != (type == "machine") ||
++                    doc.contains("filament_settings_id") != (type == "filament") ||
++                    doc.contains("print_settings_id") != (type == "process"))
++                    continue;
++                reserved.insert(name);
++                result.push_back({name, type, path, *subdir != 0});
++            }
++        }
++    }
++    std::sort(result.begin(), result.end(), [](const Candidate& a, const Candidate& b) {
++        if (a.root != b.root) return a.root;
++        if (a.kind != b.kind) return a.kind < b.kind;
++        return a.name < b.name;
++    });
++    return result;
++}
++
++} // namespace Slic3r::LocalPresetSync
+diff --git a/tests/libslic3r/test_preset_bundle_loading.cpp b/tests/libslic3r/test_preset_bundle_loading.cpp
+index c6a497328..65de16e42 100644
+--- a/tests/libslic3r/test_preset_bundle_loading.cpp
++++ b/tests/libslic3r/test_preset_bundle_loading.cpp
+@@ -24,6 +24,8 @@
+ #include <catch2/catch_message.hpp>
+ #include <catch2/generators/catch_generators.hpp>
+ #include "libslic3r/PresetBundle.hpp"
++#include "libslic3r/LocalPresetSync.hpp"
++#include <filesystem>
+ #include "libslic3r/IMEXHelpers.hpp"
+ #include "libslic3r/ParallelResolve.hpp"
+ #include "libslic3r/AppConfig.hpp"
+@@ -7229,6 +7231,83 @@ bool any_filename_contains(const fs::path &root, const std::string &needle)
+ 
+ } // namespace
+ 
++TEST_CASE("Sync offers only missing local profiles and reserves cloud names and pending deletions", "[LocalPresetSync]")
++{
++    ScopedTemporaryDir temp;
++    const auto users = std::filesystem::u8path(temp.string());
++    const auto local = users / "default";
++    const auto target = users / "account";
++    auto write = [](const std::filesystem::path& dir, const std::string& name, const char* id) {
++        std::filesystem::create_directories(dir);
++        std::ofstream(dir / (name + ".json")) << nlohmann::json{
++            {"name", name}, {"from", "User"}, {"version", "2.5.4.0"}, {id, name}};
++    };
++    write(local / "machine", "X400 0.4", "printer_settings_id");
++    write(local / "machine", "X400 1.0", "printer_settings_id");
++    write(local / "process", "Wide", "print_settings_id");
++    write(local / "filament" / "base", "PLA", "filament_settings_id");
++    write(local / "machine", "Deleted", "printer_settings_id");
++    write(local / "machine", "Saved", "printer_settings_id");
++    write(target / "machine" / "base", "Saved", "printer_settings_id");
++    write(users / "other" / "machine", "Private", "printer_settings_id");
++    write(local / "machine", "Wrong type", "print_settings_id");
++    std::ofstream(target / "machine" / "Deleted.info") << "sync_info = delete";
++    std::ofstream(local / "machine" / "Broken.json") << "{";
++    const auto offered = LocalPresetSync::missing(users, "account", {"X400 0.4"});
++    REQUIRE(offered.size() == 3);
++    CHECK(offered[0].name == "PLA");
++    CHECK(offered[1].name == "X400 1.0");
++    CHECK(offered[2].name == "Wide");
++    CHECK(LocalPresetSync::missing(users, "default", {}).empty());
++    CHECK(LocalPresetSync::missing(users, "../other", {}).empty());
++    CHECK_FALSE(std::filesystem::exists(target / "machine" / "X400 1.0.json"));
++}
++
++TEST_CASE("A locally saved X400 nozzle becomes a new account preset exactly once", "[LocalPresetSync][Regression]")
++{
++    ScopedPresetDataDir scope;
++    PresetBundle bundle;
++    AppConfig config;
++    config.set("preset_folder", std::string("account"));
++    const std::string parent = "Thinker X400 0.4 nozzle";
++    const std::string name = "Thinker X400 1.0 nozzle";
++    auto& base = add_inmemory_preset(bundle.printers, parent);
++    base.is_system = true;
++    base.setting_id = "base-id";
++    const auto users = scope.tmp.path() / PRESET_USER_DIR;
++    const auto local = users / "default" / "machine";
++    fs::create_directories(local);
++    const auto file = local / (name + ".json");
++    std::ofstream(file.string()) << nlohmann::json{
++        {"from", "User"}, {"version", "2.4.0.7"}, {"name", name}, {"inherits", parent},
++        {"printer_settings_id", name}, {"nozzle_diameter", {"1"}}, {"min_layer_height", {"0.25"}}, {"max_layer_height", {"0.75"}}};
++    std::ofstream((local / (name + ".info")).string()) << "setting_id = old-id";
++    const auto original = read_file(file);
++    const auto root = std::filesystem::u8path(users.string());
++    const auto offered = LocalPresetSync::missing(root, "account", {parent});
++    REQUIRE(offered.size() == 1);
++    std::vector<std::string> files{offered.front().file.u8string()};
++    bundle.import_presets(files, [](const std::string&) { return 0; },
++                          ForwardCompatibilitySubstitutionRule::Enable, config);
++    REQUIRE(files.size() == 1);
++    bundle.check_and_fix_user_presets_syncinfo("account");
++    // The first cloud snapshot predates the new local preset. Applying it
++    // before uploading must preserve the pending creation and its file.
++    std::map<std::string, std::map<std::string, std::string>> before_upload;
++    bundle.load_user_presets(config, before_upload, ForwardCompatibilitySubstitutionRule::Enable);
++    std::vector<Preset> queued;
++    bundle.printers.get_user_presets(&bundle, queued);
++    REQUIRE(queued.size() == 1);
++    CHECK(queued[0].name == name);
++    CHECK(queued[0].user_id == "account");
++    CHECK(queued[0].setting_id.empty());
++    CHECK(queued[0].sync_info == "create");
++    CHECK(queued[0].base_id == "base-id");
++    CHECK(queued[0].config.opt_serialize("nozzle_diameter") == "1");
++    CHECK(read_file(file) == original);
++    CHECK(LocalPresetSync::missing(root, "account", {parent}).empty());
++}
++
+ TEST_CASE("Config import confines zip entries, preset names and bundle ids to the preset directory", "[Preset][Bundle][Regression]")
+ {
+     ScopedTemporaryDir temp_dir;

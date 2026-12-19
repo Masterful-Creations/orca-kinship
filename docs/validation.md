@@ -1,4 +1,22 @@
-# What was tested in 2.5.4-preview.32
+# What was tested
+
+## 2.5.4-preview.33
+
+The native preset tests use temporary folders and a simulated account.
+They check that the review skips existing names and pending deletions.
+An X400 fixture checks that a local 1 mm nozzle preset keeps its original
+file and queues one new account copy when the first cloud list arrives.
+See [how to run the preset tests](building-native.md#preset-sync-tests).
+
+During development, a custom printer and its matching process were each
+uploaded to OrcaCloud and retrieved again. That live check preceded the
+change to apply the initial cloud list before uploading. The automated
+tests run offline.
+
+The 19 Python tests passed. Disposable Windows installer tests covered an
+upgrade from preview.32, a blocked downgrade and a failed backup.
+
+## Earlier coverage from 2.5.4-preview.32
 
 The Windows x64 development build passed 927 checks using isolated settings.
 The native application tests include extra test controls that are disabled in
@@ -16,7 +34,7 @@ plate printer context and Snapmaker printing. The screw-hole geometry checks
 covered 49 cutters. The Python suite passed 19 tests with native sources
 present. See [test instructions](building-native.md#isolated-application-tests).
 
-## Windows installer
+### Windows installer
 
 Setup tests use a disposable profile to check the backup, silent downgrade
 refusal and stopping when the backup fails. A local upgrade from preview.31

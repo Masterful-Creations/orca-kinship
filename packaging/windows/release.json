@@ -1,6 +1,6 @@
 {
-  "version": "2.5.4-preview.32",
-  "windows_product_version": "2.5.4.32",
+  "version": "2.5.4-preview.33",
+  "windows_product_version": "2.5.4.33",
   "channel": "unified",
   "features": [
     "project-settings",
@@ -54,6 +54,7 @@
     "preventive-maintenance",
     "service-history",
     "local-ai-camera-watch",
-    "strand-anomaly-alerts"
+    "strand-anomaly-alerts",
+    "local-preset-cloud-sync"
   ]
 }

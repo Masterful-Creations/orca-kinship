@@ -9,7 +9,7 @@ In the download directory, compare the full hash with the line for the same
 installer. If the values differ, stop and download a fresh copy.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\Orca-Kinship-2.5.4-preview.32-Windows-x64-Setup.exe
+Get-FileHash -Algorithm SHA256 .\Orca-Kinship-2.5.4-preview.33-Windows-x64-Setup.exe
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -37,14 +37,14 @@ Close Kinship before updating. Keep the old installer and a separate copy of
 `%APPDATA%\OrcaKinship`, including the queue, archived slices and history.
 Treat backups as private because they may include credentials and designs.
 
-When existing data is present, preview.32 Setup copies it to
-`%LOCALAPPDATA%\OrcaKinship\Backups\setup-2.5.4-preview.32-<id>\data`
+When existing data is present, preview.33 Setup copies it to
+`%LOCALAPPDATA%\OrcaKinship\Backups\setup-2.5.4-preview.33-<id>\data`
 before replacing application files. Caches, logs, the Python directory and lock
 files are excluded. If copying fails, Setup stops. This snapshot covers data only.
 Setup prompts before a downgrade and refuses a silent downgrade.
 
-Recording an inspection verdict writes queue format 5. Earlier builds cannot
-open that format. For rollback, first save a separate copy of the newer data.
+Recording an inspection verdict writes queue format 5. Preview.32 and
+preview.33 both support it. For rollback, first save a separate copy of the newer data.
 Close Kinship, reinstall your previous version and restore its matching data
 folder before opening it. Check actual printer jobs before resuming work.
 An older snapshot may still list jobs that have already printed.
@@ -85,7 +85,7 @@ hash generation run again. The default still creates a fresh staging directory.
 The version and channel come from `packaging/windows/release.json`. The same
 metadata is packaged in `resources/kinship/build-info.json` and displayed in
 the application title and About dialog. The current unified version is
-`2.5.4-preview.32`.
+`2.5.4-preview.33`.
 
 ## Check the package
 
@@ -106,7 +106,7 @@ installation with no existing Kinship installation or shortcuts. The following
 test runs the actual installer and uninstaller.
 
 ```powershell
-python tools/test_windows_installer.py "$stage/Orca-Kinship-2.5.4-preview.32-Windows-x64-Setup.exe"
+python tools/test_windows_installer.py "$stage/Orca-Kinship-2.5.4-preview.33-Windows-x64-Setup.exe"
 ```
 
 Check the shortcut targets, embedded Python, normal launch and exit, then

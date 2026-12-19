@@ -27,7 +27,7 @@ def test_upgrade():
             f.write_text(rel)
         body = body.replace('$APPDATA', str(path / 'profile')).replace('$LOCALAPPDATA', str(path / 'local'))
         script = path / 'test.nsi'
-        for test, previous in [('downgrade','99.0.0-preview.1'), ('upgrade','2.5.4-preview.31'), ('failure','2.5.4-preview.9')]:
+        for test, previous in [('downgrade','99.0.0-preview.1'), ('upgrade','2.5.4-preview.32'), ('failure','2.5.4-preview.9')]:
             if test == 'failure':
                 # A regular file makes backup directory creation fail.
                 (path / 'blocked').write_text('occupied')

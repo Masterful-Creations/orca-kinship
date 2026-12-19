@@ -14,11 +14,11 @@ and single tool. Click the badge and the U1's 270 mm bed, four tools and filamen
 assignments return. Save the project, reopen it tomorrow, and both setups are
 still there.
 
-**2.5.4-preview.32 · Experimental Windows x64 preview** · [Try it](#try-the-windows-preview) · [Build from source](docs/building-native.md) · [Test coverage](#validation-and-current-limits)
+**2.5.4-preview.33 · Experimental Windows x64 preview** · [Try it](#try-the-windows-preview) · [Build from source](docs/building-native.md) · [Test coverage](#validation-and-current-limits)
 
-**New in [preview.32](docs/preview-32.md)** · Queue sliced plates, plan work across
-printers and track an order from the first run through inspection and reprints.
-[Back up your queue before upgrading](docs/windows-installer.md#upgrade-and-rollback).
+**New in [preview.33](docs/preview-33.md)** · Choose which local printer,
+filament and process presets to add to an existing OrcaCloud account.
+[Back up your settings before upgrading](docs/windows-installer.md#upgrade-and-rollback).
 
 ## What Kinship adds to OrcaSlicer 2.5.4
 
@@ -49,7 +49,7 @@ physical machine should receive each plate.
 ## Try the Windows preview
 
 1. Download the Windows x64 installer and `SHA256SUMS.txt` from
-   [the preview.32 release](https://github.com/Masterful-Creations/orca-kinship/releases/tag/v2.5.4-preview.32).
+   [the preview.33 release](https://github.com/Masterful-Creations/orca-kinship/releases/tag/v2.5.4-preview.33).
    The installer is unsigned. [Compare the checksum](docs/windows-installer.md#verify-the-download)
    before running it.
 2. Back up your presets and use a copy of an existing project. Kinship installs
@@ -67,6 +67,7 @@ destination and sliced output before sending. **Send** uploads a file.
 
 ## Guides
 
+- [Recover missing local presets after signing in to OrcaCloud](docs/preview-33.md#sync-local-presets)
 - [Share settings between plates and monitor printers in Family View](docs/project-settings-family-view.md)
 - [Save a printer connection and check firmware compatibility](docs/printer-connection-parity.md)
 - [Set up the Snapmaker U1 and match loaded filaments](docs/snapmaker-features.md)
@@ -75,8 +76,9 @@ destination and sliced output before sending. **Send** uploads a file.
 
 ## Validation and current limits
 
-We tested this Windows x64 preview with simulated printers. We have not verified
-live printer operation or physical prints for this version. Older slicers may
+Preview.33 focuses on preset recovery and Windows upgrades. Earlier printer
+tests used simulators. We have not verified live printer operation or
+physical prints for this version. Older slicers may
 ignore plate-specific data. Keep the original project when trying Kinship.
 See [test coverage and limitations](docs/validation.md) for the models,
 workflows and installer checks.

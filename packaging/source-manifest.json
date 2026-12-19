@@ -6,7 +6,7 @@
   "license": "AGPL-3.0",
   "repository": "https://github.com/Masterful-Creations/orca-kinship",
   "hash_scope": "Exact exported file bytes before Git line-ending normalization.",
-  "created_at": "2026-12-19T09:11:12.729715+00:00",
+  "created_at": "2026-12-19T19:06:15.168884+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "83da375efc851b48eaef3f5ebf23f02c1c8c436740f7d86dab476ad873cb43ca",
-      "bytes": 7544
+      "sha256": "c87b38ef451c69dcadb62eff79ec75543c232d8568d139b463569dc28a995c35",
+      "bytes": 7669
     },
     {
       "path": "SECURITY.md",
@@ -85,8 +85,8 @@
     },
     {
       "path": "docs/building-native.md",
-      "sha256": "c1a52e4712bf6b792ef7c5ed7b8506f217cdc672c36a30e7b116d076d10d276a",
-      "bytes": 5588
+      "sha256": "fcab5736e286ff6f1393aa4e01021c690acd509bdf5d49a28b7e88815a03ba9d",
+      "bytes": 5919
     },
     {
       "path": "docs/community-recommendations.md",
@@ -107,6 +107,11 @@
       "path": "docs/preview-32.md",
       "sha256": "3cc2ff5fc131dc25009d0c075a4b48e2c15c2b58a114669e3034b59a9875269b",
       "bytes": 3818
+    },
+    {
+      "path": "docs/preview-33.md",
+      "sha256": "100330825d7030389b06e6c4192ed0e3994af31342f3f35007cc831e6769d0b2",
+      "bytes": 2460
     },
     {
       "path": "docs/print-tools.md",
@@ -135,13 +140,13 @@
     },
     {
       "path": "docs/validation.md",
-      "sha256": "01de887920b93d31d4d506e9aa7e8b789a5002dc5b676342605bd8d5b21fff05",
-      "bytes": 2000
+      "sha256": "c325dc095b8352f17b6e2047f65b538c616a2051dd6bb5d34bf140ca31860879",
+      "bytes": 2783
     },
     {
       "path": "docs/windows-installer.md",
-      "sha256": "6ac0fe9cb53bcbca38f1ceab1a2da6202187849ecd0dd9ac0886cfdc997e4c09",
-      "bytes": 5554
+      "sha256": "a877213adc1eff75789ec623bec83ed8b13266ba23f7a71be9a1d43044dd5ccd",
+      "bytes": 5557
     },
     {
       "path": "examples/README.md",
@@ -230,8 +235,8 @@
     },
     {
       "path": "native/patches/orca-kinship.patch",
-      "sha256": "5a5443d7c901721227dcd04feb50cce008163f8b7e0f597ecc504135d1216056",
-      "bytes": 2091660
+      "sha256": "111615225958a1f344b0ec89c46d843ace044b72001ac309853120128e5214f8",
+      "bytes": 2109420
     },
     {
       "path": "native/perl-provenance.json",
@@ -280,8 +285,8 @@
     },
     {
       "path": "packaging/windows/release.json",
-      "sha256": "33d9de37b2f169f25badb90feeb8738db954ccb8350cf19286e68648af949ef2",
-      "bytes": 1599
+      "sha256": "b9340fdf5c10929fd749c06c26f70044bd41cb8e0b55cb3024e5102ac5f26249",
+      "bytes": 1630
     },
     {
       "path": "pyproject.toml",
@@ -435,7 +440,7 @@
     },
     {
       "path": "tools/test_windows_upgrade.py",
-      "sha256": "3bc81f022985066c4edb35d1bafa50942641b646d3daff0bac40b936506cd6eb",
+      "sha256": "cc77405da2107c14cb19677f9ac0b4ca9c50e904c66a7961dd13c28a919ca633",
       "bytes": 3394
     },
     {
